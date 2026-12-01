@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 675" fill="none">
+  <defs>
+    <linearGradient id="paperBg" x1="0" y1="0" x2="1200" y2="675" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#F6F2EB" />
+      <stop offset="100%" stop-color="#EDE6DC" />
+    </linearGradient>
+    <linearGradient id="accentGlow" x1="200" y1="100" x2="1000" y2="600" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#E11D64" stop-opacity="0.09" />
+      <stop offset="100%" stop-color="#18181B" stop-opacity="0.04" />
+    </linearGradient>
+  </defs>
+  <rect width="1200" height="675" fill="url(#paperBg)" />
+  <rect width="1200" height="675" fill="url(#accentGlow)" />
+  <!-- Editorial grid lines -->
+  <line x1="96" y1="72" x2="1104" y2="72" stroke="#D6CFC4" stroke-width="1" />
+  <line x1="96" y1="603" x2="1104" y2="603" stroke="#D6CFC4" stroke-width="1" />
+  <line x1="96" y1="72" x2="96" y2="603" stroke="#D6CFC4" stroke-width="1" />
+  <line x1="1104" y1="72" x2="1104" y2="603" stroke="#D6CFC4" stroke-width="1" />
+  <!-- Centered Fountain Pen Nib Emblem -->
+  <g transform="translate(536, 224)">
+    <path d="M64 8L108 82L88 122H40L20 82L64 8Z" fill="#18181B" />
+    <rect x="36" y="130" width="56" height="10" rx="5" fill="#E11D64" />
+    <path d="M64 8V68" stroke="#FAF8F5" stroke-width="4" stroke-linecap="round" />
+    <circle cx="64" cy="78" r="8" fill="#E11D64" />
+  </g>
+  <text
+    x="600"
+    y="428"
+    text-anchor="middle"
+    font-family="Georgia, 'Times New Roman', serif"
+    font-size="40"
+    font-weight="600"
+    letter-spacing="-0.02em"
+    fill="#18181B"
+  >
+    InkyPinky Editorial
+  </text>
+  <text
+    x="600" y="468"
+    text-anchor="middle"
+    font-family="system-ui, -apple-system, sans-serif"
+    font-size="18"
+    letter-spacing="0.14em"
+    fill="#78716C"
+  >
+    IDEAS · STORIES · DISCOVERIES
+  </text>
+</svg>

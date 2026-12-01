@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none">
+  <rect width="64" height="64" rx="16" fill="#18181B" />
+  <!-- Fountain Pen Nib -->
+  <path
+    d="M32 10L47 34.5L40.5 47.5H23.5L17 34.5L32 10Z"
+    fill="#FAF8F5"
+  />
+  <!-- Nib Collar / Base -->
+  <rect x="22" y="49.5" width="20" height="4.5" rx="2.25" fill="#E11D64" />
+  <!-- Center Slit -->
+  <path d="M32 10V30" stroke="#18181B" stroke-width="2.4" stroke-linecap="round" />
+  <!-- Breather Hole -->
+  <circle cx="32" cy="33.5" r="3.4" fill="#E11D64" />
+  <!-- Subtle Nib Tip Highlight -->
+  <circle cx="32" cy="10.5" r="1.6" fill="#E11D64" />
+</svg>
