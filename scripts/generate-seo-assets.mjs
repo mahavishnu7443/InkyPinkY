@@ -6,22 +6,6 @@ const siteUrl = (process.env.VITE_SITE_URL || 'https://inkypinky.vercel.app').re
 const apiKey = (process.env.BLOGGER_API_KEY || process.env.VITE_BLOGGER_API_KEY || '').trim();
 const blogId = (process.env.BLOGGER_BLOG_ID || process.env.VITE_BLOGGER_BLOG_ID || '').trim();
 
-const STATIC_ROUTES = [
-  '/',
-  '/articles',
-  '/about',
-  '/contact',
-  '/privacy-policy',
-  '/category/technology',
-  '/category/education',
-  '/category/science',
-  '/category/lifestyle',
-  '/category/entertainment',
-  '/category/news',
-  '/category/business',
-  '/category/travel',
-];
-
 function slugify(input = '') {
   return String(input)
     .normalize('NFKD')
@@ -89,13 +73,8 @@ async function main() {
     'utf8'
   );
 
-  const sitemapEntries = STATIC_ROUTES.map((route) => ({
-    loc: `${siteUrl}${route}`,
-    changefreq: route === '/' || route === '/articles' ? 'daily' : 'weekly',
-    priority: route === '/' ? '1.0' : '0.8',
-  }));
-
-  // If real Blogger credentials are provided at build time, prerender article HTML & populate sitemap
+  // If real Blogger credentials are provided at build time, prerender article HTML shells.
+  // Note: We intentionally do NOT write dist/sitemap.xml so Vercel serves /api/sitemap dynamically.
   const hasRealCredentials =
     apiKey &&
     blogId &&
@@ -129,13 +108,6 @@ async function main() {
           const description = escapeHtml(stripHtml(post.content || '', 165));
           const title = escapeHtml(`${post.title} — InkyPinky`);
           const image = escapeHtml(extractImage(post.content || '', post.images || []));
-
-          sitemapEntries.push({
-            loc: canonical,
-            lastmod: (post.updated || post.published || '').slice(0, 10),
-            changefreq: 'weekly',
-            priority: '0.9',
-          });
 
           const headInjection = `
     <title>${title}</title>
@@ -171,25 +143,6 @@ async function main() {
       console.warn('[seo] Skipping build-time Blogger prerendering:', err.message);
     }
   }
-
-  const sitemapXml = `<?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-${sitemapEntries
-  .map(
-    (entry) => `  <url>
-    <loc>${entry.loc}</loc>${
-      entry.lastmod ? `\n    <lastmod>${entry.lastmod}</lastmod>` : ''
-    }
-    <changefreq>${entry.changefreq}</changefreq>
-    <priority>${entry.priority}</priority>
-  </url>`
-  )
-  .join('\n')}
-</urlset>
-`;
-
-  fs.writeFileSync(path.join(distDir, 'sitemap.xml'), sitemapXml, 'utf8');
-  console.log(`[seo] Generated dist/sitemap.xml (${sitemapEntries.length} URLs).`);
 }
 
 main();
